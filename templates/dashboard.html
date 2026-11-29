@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Students</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Results</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.first_name }}</td>
+            <td>{{ s.last_name }}</td>
+            <td><a href="{{ url_for('student_results', student_id=s.id) }}">View Results</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Quizzes</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Subject</th>
+            <th>Questions</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for q in quizzes %}
+        <tr>
+            <td>{{ q.id }}</td>
+            <td>{{ q.subject }}</td>
+            <td>{{ q.num_questions }}</td>
+            <td>{{ q.quiz_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
