@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Quiz</h2>
+<form method="POST" action="{{ url_for('add_quiz') }}">
+    <p><label>Subject: <input type="text" name="subject" required></label></p>
+    <p><label>Number of Questions: <input type="number" name="num_questions" min="1" required></label></p>
+    <p><label>Date: <input type="date" name="quiz_date" required></label></p>
+    <button type="submit">Add Quiz</button>
+</form>
+{% endblock %}
