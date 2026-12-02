@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quiz Results for {{ student.first_name }} {{ student.last_name }} (ID: {{ student.id }})</h2>
+{% if results %}
+<table>
+    <thead>
+        <tr>
+            <th>Quiz ID</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.quiz_id }}</td>
+            <td>{{ r.subject }}</td>
+            <td>{{ r.quiz_date }}</td>
+            <td>{{ r.score }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No Results</p>
+{% endif %}
+{% endblock %}
