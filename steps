@@ -1,0 +1,10 @@
+Open your terminal in the IS211_Assignment13 folder and run:
+
+Create hw13.db from schema.sql:
+
+Bash
+python -c "import app; app.init_db()"
+Start the Flask server:
+
+Bash
+python app.py
