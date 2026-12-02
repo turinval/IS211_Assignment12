@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Quiz Result</h2>
+<form method="POST" action="{{ url_for('add_result') }}">
+    <p>
+        <label>Student:
+            <select name="student_id" required>
+                {% for s in students %}
+                <option value="{{ s.id }}">{{ s.first_name }} {{ s.last_name }} (ID: {{ s.id }})</option>
+                {% endfor %}
+            </select>
+        </label>
+    </p>
+    <p>
+        <label>Quiz:
+            <select name="quiz_id" required>
+                {% for q in quizzes %}
+                <option value="{{ q.id }}">{{ q.subject }} - {{ q.quiz_date }} (ID: {{ q.id }})</option>
+                {% endfor %}
+            </select>
+        </label>
+    </p>
+    <p><label>Score (0–100): <input type="number" name="score" min="0" max="100" required></label></p>
+    <button type="submit">Add Result</button>
+</form>
+{% endblock %}
